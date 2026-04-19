@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Halting Problem Simulator | Theory of Computation</title>
+  <meta name="description" content="An interactive simulator exploring the Halting Problem — a fundamental concept in Theory of Computation and undecidability. Enter pseudo-code to simulate whether a program halts or runs forever." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Animated Background -->
+  <div class="bg-grid"></div>
+  <div class="bg-particles" id="particles"></div>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo">
+        <div class="logo-icon">
+          <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="18" cy="18" r="16" stroke="url(#logoGrad)" stroke-width="2"/>
+            <path d="M12 18 C12 12 24 12 24 18 C24 24 12 24 12 18 Z" stroke="url(#logoGrad)" stroke-width="1.5" fill="none" stroke-dasharray="4 2"/>
+            <circle cx="18" cy="18" r="3" fill="url(#logoGrad)"/>
+            <defs>
+              <linearGradient id="logoGrad" x1="0" y1="0" x2="36" y2="36">
+                <stop offset="0%" stop-color="#7c3aed"/>
+                <stop offset="100%" stop-color="#06b6d4"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div class="logo-text">
+          <span class="logo-title">Halting<span class="accent">Problem</span></span>
+          <span class="logo-sub">Simulator · Theory of Computation</span>
+        </div>
+      </div>
+      <div class="header-controls">
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme" title="Toggle light/dark mode">
+          <span class="theme-icon" id="themeIcon">🌙</span>
+        </button>
+        <a href="#theory" class="header-link">Theory</a>
+        <a href="#simulator" class="header-link">Simulator</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero" id="top">
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="badge-dot"></span>
+        Theory of Computation · Undecidability
+      </div>
+      <h1 class="hero-title">
+        Can a Machine Know<br />
+        <span class="gradient-text">When to Stop?</span>
+      </h1>
+      <p class="hero-desc">
+        The <strong>Halting Problem</strong> is one of the most profound results in computer science —
+        proven by Alan Turing in 1936, it shows that no algorithm can determine, 
+        in general, whether a program will halt or run forever.
+      </p>
+      <div class="hero-actions">
+        <a href="#simulator" class="btn btn-primary">
+          <span>🚀</span> Try the Simulator
+        </a>
+        <a href="#theory" class="btn btn-ghost">
+          <span>📖</span> Learn the Theory
+        </a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat">
+          <span class="stat-num">1936</span>
+          <span class="stat-label">Turing's Proof</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <span class="stat-num">∞</span>
+          <span class="stat-label">Undecidable Cases</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <span class="stat-num">3</span>
+          <span class="stat-label">Possible Outcomes</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="turing-machine">
+        <div class="tape-container">
+          <div class="tape" id="heroTape"></div>
+        </div>
+        <div class="tm-head" id="tmHead">
+          <div class="tm-head-inner">
+            <span>q₀</span>
+          </div>
+        </div>
+        <div class="tm-label">Turing Machine</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Theory Panel -->
+  <section class="theory-section" id="theory">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-badge">📚 Educational</div>
+        <h2 class="section-title">Understanding the Halting Problem</h2>
+        <p class="section-desc">Foundational concepts every CS student should know</p>
+      </div>
+      <div class="theory-grid">
+        <div class="theory-card card-purple">
+          <div class="theory-card-icon">🤔</div>
+          <h3>What Is the Halting Problem?</h3>
+          <p>
+            Given any program <code>P</code> and an input <code>I</code>, can we always determine whether 
+            <code>P</code> will eventually stop (<strong>halt</strong>) or continue running forever?
+          </p>
+          <p>
+            Turing proved in 1936 that no general algorithm can answer this for <em>all possible</em> 
+            programs. This was the first mathematical proof of an <strong>undecidable problem</strong>.
+          </p>
+        </div>
+        <div class="theory-card card-red">
+          <div class="theory-card-icon">💡</div>
+          <h3>Why Is It Undecidable?</h3>
+          <p>
+            Turing used a <strong>proof by contradiction</strong>: assume a magic function 
+            <code>HALTS(P, I)</code> exists. Then build program <code>D</code> that:
+          </p>
+          <ul>
+            <li>Loops forever if <code>HALTS(D, D)</code> returns "halts"</li>
+            <li>Halts if <code>HALTS(D, D)</code> returns "loops"</li>
+          </ul>
+          <p>Running <code>D</code> on itself creates a <strong>logical paradox</strong> — a contradiction proving no such function can exist.</p>
+        </div>
+        <div class="theory-card card-cyan">
+          <div class="theory-card-icon">🌍</div>
+          <h3>Real-World Meaning</h3>
+          <p>
+            This result has profound implications:
+          </p>
+          <ul>
+            <li>No perfect antivirus can detect all malware</li>
+            <li>No general program verifier can detect all infinite loops</li>
+            <li>Software verification tools use <strong>heuristics</strong>, not certainty</li>
+            <li>Some mathematical theorems are <strong>unprovable</strong> (Gödel's Incompleteness)</li>
+          </ul>
+        </div>
+        <div class="theory-card card-yellow">
+          <div class="theory-card-icon">⚠️</div>
+          <h3>About This Simulator</h3>
+          <p>
+            This tool uses <strong>pattern matching and heuristics</strong> — it can detect <em>obvious</em> cases:
+          </p>
+          <ul>
+            <li>✅ <strong>Finite loops</strong> with clear bounds</li>
+            <li>❌ <strong>Obvious infinite loops</strong> like <code>while(true)</code></li>
+            <li>⚠️ Complex cases are flagged as <strong>Undecidable</strong></li>
+          </ul>
+          <p>It is <strong>NOT</strong> a real halting problem solver — such a solver is mathematically impossible!</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Simulator Section -->
+  <section class="simulator-section" id="simulator">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-badge">🔬 Interactive</div>
+        <h2 class="section-title">Halting Problem Simulator</h2>
+        <p class="section-desc">Enter pseudo-code and simulate execution analysis</p>
+      </div>
+
+      <div class="simulator-layout">
+        <!-- Left Panel: Input -->
+        <div class="panel panel-input">
+          <div class="panel-header">
+            <span class="panel-title">
+              <span class="panel-icon">📝</span> Code Editor
+            </span>
+            <div class="editor-actions">
+              <button class="btn-icon" id="clearBtn" title="Clear editor">✕</button>
+            </div>
+          </div>
+
+          <!-- Preloaded Examples — 3 rows -->
+          <div class="examples-panel">
+
+            <div class="examples-row">
+              <span class="examples-group-label examples-red">❌ Infinite</span>
+              <div class="examples-btns">
+                <button class="example-btn ex-red"  data-example="infinite-while"  id="ex1">while(true)</button>
+                <button class="example-btn ex-red"  data-example="infinite-goto"   id="ex2">goto loop</button>
+                <button class="example-btn ex-red"  data-example="mutual-infinite" id="ex3">Mutual Recursion ∞</button>
+              </div>
+            </div>
+
+            <div class="examples-row">
+              <span class="examples-group-label examples-green">✅ Halts</span>
+              <div class="examples-btns">
+                <button class="example-btn ex-green" data-example="finite-for"   id="ex4">Finite for</button>
+                <button class="example-btn ex-green" data-example="nested-loops" id="ex5">Nested Loops</button>
+                <button class="example-btn ex-green" data-example="countdown"    id="ex6">Countdown</button>
+                <button class="example-btn ex-green" data-example="bubble-sort"  id="ex7">Bubble Sort</button>
+              </div>
+            </div>
+
+            <div class="examples-row examples-row-last">
+              <span class="examples-group-label examples-yellow">⚠️ Undecidable</span>
+              <div class="examples-btns">
+                <button class="example-btn ex-yellow" data-example="recursive"  id="ex8">Factorial</button>
+                <button class="example-btn ex-yellow" data-example="collatz"    id="ex9">Collatz</button>
+                <button class="example-btn ex-yellow" data-example="ackermann"  id="ex10">Ackermann</button>
+                <button class="example-btn ex-yellow" data-example="input-loop" id="ex11">Input Loop</button>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Code Editor -->
+          <div class="editor-wrapper">
+            <div class="editor-gutter" id="editorGutter"></div>
+            <textarea
+              class="code-editor"
+              id="codeEditor"
+              spellcheck="false"
+              autocomplete="off"
+              placeholder="// Enter your pseudo-code here...&#10;// Example:&#10;while (true) {&#10;    print('looping');&#10;}"
+            ></textarea>
+          </div>
+
+          <!-- Run Button -->
+          <div class="run-bar">
+            <div class="run-info">
+              <span class="line-count" id="lineCount">0 lines</span>
+            </div>
+            <button class="btn btn-run" id="runBtn">
+              <span class="run-icon">▶</span>
+              <span>Run Simulation</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Right Panel: Output -->
+        <div class="panel panel-output">
+          <!-- Result Display -->
+          <div class="result-card" id="resultCard">
+            <div class="result-placeholder" id="resultPlaceholder">
+              <div class="placeholder-icon">⌨️</div>
+              <p>Enter code on the left and click <strong>Run Simulation</strong> to analyze it.</p>
+            </div>
+            <div class="result-content hidden" id="resultContent">
+              <div class="result-badge" id="resultBadge">
+                <span class="result-emoji" id="resultEmoji"></span>
+                <span class="result-status" id="resultStatus"></span>
+              </div>
+              <p class="result-explanation" id="resultExplanation"></p>
+              <div class="result-metrics" id="resultMetrics"></div>
+            </div>
+          </div>
+
+          <!-- Execution Trace -->
+          <div class="trace-panel" id="tracePanel">
+            <div class="panel-header">
+              <span class="panel-title">
+                <span class="panel-icon">🔍</span> Execution Trace
+              </span>
+              <span class="trace-badge" id="traceBadge"></span>
+            </div>
+            <div class="trace-steps" id="traceSteps">
+              <div class="trace-empty">Run the simulation to see execution steps.</div>
+            </div>
+          </div>
+
+          <!-- Code Highlights -->
+          <div class="highlight-panel" id="highlightPanel">
+            <div class="panel-header">
+              <span class="panel-title">
+                <span class="panel-icon">🎯</span> Analysis Highlights
+              </span>
+            </div>
+            <div class="highlights-list" id="highlightsList">
+              <div class="trace-empty">Analysis highlights will appear here.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Undecidability Warning Banner -->
+  <div class="warning-banner">
+    <div class="warning-inner">
+      <span class="warning-icon">🔬</span>
+      <div class="warning-text">
+        <strong>Educational Simulation Only</strong> — The Halting Problem is <em>mathematically proven</em> to be unsolvable in general.
+        This simulator uses heuristics to detect obvious cases — it cannot solve the general problem. No algorithm ever can.
+      </div>
+      <a href="https://en.wikipedia.org/wiki/Halting_problem" target="_blank" rel="noopener" class="warning-link">Learn More →</a>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-logo">
+        <span class="accent">Halting</span>Problem Simulator
+      </div>
+      <p class="footer-desc">
+        An educational tool exploring undecidability in Theory of Computation.<br/>
+        Inspired by Alan Turing's landmark 1936 proof.
+      </p>
+      <div class="footer-meta">
+        Built for learning · No backend required · 100% client-side
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
